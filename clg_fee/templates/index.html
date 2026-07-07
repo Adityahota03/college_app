@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Fee Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>College Fee Details</h2>
+
+<form method="POST">
+
+<label>Branch</label>
+
+<select name="branch">
+
+<option value="CSE">CSE</option>
+<option value="ECE">ECE</option>
+<option value="ME">ME</option>
+<option value="Civil">Civil</option>
+
+</select>
+
+<label>Semester</label>
+
+<select name="semester">
+
+{% for i in range(1,9) %}
+<option value="{{i}}">{{i}}</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<input type="submit" value="Display Fee">
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h3>Admission Fee : ₹ {{ result[0] }}</h3>
+
+<h3>Course Fee : ₹ {{ result[1] }}</h3>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
